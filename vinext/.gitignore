@@ -1,0 +1,7 @@
+node_modules
+dist
+.rewindkey
+.next
+.vinext
+.wrangler
+next-env.d.ts

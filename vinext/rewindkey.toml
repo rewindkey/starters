@@ -1,0 +1,29 @@
+app = "__APP__"
+
+[environments]
+production = "__PRODUCTION_BRANCH__"   # a push to this branch deploys Production
+preview    = "preview/%s"              # a branch preview/<name> gets its own preview
+
+[pages]
+framework = "vinext"
+
+# Sign-in the platform runs for you: sign-up, sign-in and passwords, with no identity provider.
+[auth]
+mode = "builtin"
+
+# Every person who signs up gets a company of their own: a database only they can reach.
+[auth.tenants]
+mode = "personal"
+
+# People are in as soon as they sign up. Turn on address confirmation, and add a mail function,
+# when you want addresses checked first.
+[auth.sign_up]
+open = true
+require_email_verification = false
+
+# Where payment receipts are sent. The value is set with `rewindkey secret set RECEIPT_WEBHOOK_KEY`
+# and is never readable by your code: the platform adds it to the request, and only to this host.
+# Change the host to the service that receives your receipts (and RECEIPTS_URL in app/invoices/[id]/receipts.ts).
+[secrets.RECEIPT_WEBHOOK_KEY]
+to = "hooks.example.com"
+as = "bearer"

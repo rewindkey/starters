@@ -1,0 +1,30 @@
+{
+  "name": "__APP__",
+  "private": true,
+  "rewindkey": { "src": ["app"] },
+  "type": "module",
+  "scripts": {
+    "dev": "rewindkey dev",
+    "deploy": "rewindkey deploy",
+    "typecheck": "tsc -p tsconfig.check.json",
+    "build": "rewindkey build --out .rewindkey/build/deployment.json",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@rewindkey/sdk": "0.1.4",
+    "@vitejs/plugin-rsc": "0.5.39",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-server-dom-webpack": "19.3.1",
+    "vinext": "1.4.6",
+    "vite": "8.3.8"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.69.1",
+    "@types/node": "22.19.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "wrangler": "4.163.0"
+  }
+}
