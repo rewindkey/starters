@@ -1,6 +1,6 @@
 id = "vinext"
-version = 19
+version = 20
 title = "Invoicing app (TypeScript, vinext)"
 summary = "Write invoices, take payments and invite your team, with typed tables, sign-in, live lists, receipts in the background and a nightly check."
 language = "typescript"
-hash = "69a775ad795d6dc0c70b552857db5d086bd395bce110fe6463d0a38b84f74808"
+hash = "d130b6742ebfac4bf8ab8d4fa00e0e01657e31f19e5b7507fd7ad2c5f3487d4d"
