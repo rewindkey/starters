@@ -79,6 +79,7 @@ legend { margin-bottom: 6px; padding: 0; font-size: 14px; font-weight: 500; }
 .narrow { max-width: 400px; margin: 24px auto; }
 .item { display: grid; grid-template-columns: 1fr 120px; gap: 8px; }
 .line { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 16px 0; }
+.line [role="alert"] { margin: 0 0 8px; }
 
 /* A list, a card and the numbers above the invoices. */
 .card {

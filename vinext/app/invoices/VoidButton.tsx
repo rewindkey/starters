@@ -8,7 +8,7 @@ export function VoidButton({ id }: { id: Id<"invoices"> }) {
   const { run, pending } = voidInvoice.use();
   const [message, setMessage] = useState("");
   return (
-    <p>
+    <>
       <button
         className="quiet"
         disabled={pending}
@@ -16,7 +16,7 @@ export function VoidButton({ id }: { id: Id<"invoices"> }) {
       >
         Void this invoice
       </button>
-      {message && <span role="alert">{message}</span>}
-    </p>
+      {message && <p role="alert">{message}</p>}
+    </>
   );
 }

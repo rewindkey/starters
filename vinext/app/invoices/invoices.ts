@@ -66,7 +66,7 @@ export const createInvoice = mutation()
   });
 
 export const voidInvoice = mutation()
-  .route(Http.post("/api/invoices/:id/void"))
+  .route(Http.post("/api/invoices/void"))
   .can(Invoices.void)
   .input({ id: invoices.id })
   .problems(Billing.notFound, Billing.hasPayments)
