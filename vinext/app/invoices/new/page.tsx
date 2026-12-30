@@ -1,18 +1,9 @@
-import { customerList } from "./customers";
+import { Timestamp } from "@rewindkey/sdk";
 import { requireSignIn } from "../../session";
-import { NewInvoiceForm } from "./NewInvoiceForm";
+import { NewInvoice } from "../NewInvoice";
 
-export const dynamic = "force-dynamic";
-
-export default async function NewInvoicePage() {
+export default function NewInvoicePage() {
   requireSignIn();
-  const list = await customerList();
-  return (
-    <>
-      <div className="bar">
-        <h1>New invoice</h1>
-      </div>
-      <NewInvoiceForm customers={list.map((c) => ({ id: c.id, name: c.name }))} />
-    </>
-  );
+  const inTwoWeeks = Timestamp.now().toPlainDate().addDays(14);
+  return <><h1>New invoice</h1><NewInvoice dueOn={String(inTwoWeeks)} /></>;
 }

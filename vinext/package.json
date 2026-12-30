@@ -1,14 +1,14 @@
 {
   "name": "__APP__",
   "private": true,
-  "rewindkey": { "src": ["app"] },
   "type": "module",
+  "rewindkey": { "src": ["app"] },
   "scripts": {
     "dev": "rewindkey dev",
     "deploy": "rewindkey deploy",
-    "typecheck": "tsc -p tsconfig.check.json",
-    "build": "rewindkey build --out .rewindkey/build/deployment.json",
-    "test": "node --test"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test",
+    "build": "rewindkey build"
   },
   "dependencies": {
     "@rewindkey/sdk": "0.2.0",
@@ -24,7 +24,10 @@
     "@types/node": "22.19.1",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "typescript": "5.9.3",
-    "wrangler": "4.163.0"
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "fflate": "0.7.5",
+    "ws": "8.23.4"
   }
 }

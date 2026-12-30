@@ -1,10 +1,5 @@
-import { context } from "@rewindkey/sdk/page";
-import { redirect } from "next/navigation";
-import { AuthForm } from "./AuthForm";
-
-export const dynamic = "force-dynamic";
+import { SignIn } from "./SignIn";
 
 export default function SignInPage() {
-  if (context().me !== undefined) redirect("/");
-  return <AuthForm />;
+  return <SignIn />;
 }

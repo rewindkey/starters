@@ -1,39 +1,34 @@
 # Rewindkey starters
 
-The projects a new Rewindkey app starts from. Each folder is one starter: the files exactly as they
-land in your repository, plus a `starter.toml` that stays behind.
+The projects a new [Rewindkey](https://rewindkey.com) app starts from. Each folder is one starter.
 
-| Starter | What you get |
+| Starter | What it is |
 |---|---|
-| [`vinext`](vinext/) | An invoicing app, full stack in TypeScript: Next.js App Router pages on vinext, typed tables, sign-in, roles, payments, scheduled work and receipt webhooks. |
+| [`vinext`](vinext/) | A small invoicing app in TypeScript: pages, tables, sign-in, live lists, background work. |
 
-[WHY.md](WHY.md) walks through what the starter does and what the same app takes when you build
-every part yourself.
+[WHY.md](WHY.md) says what Rewindkey does for this app, and what you would write without it.
 
 ## Start a project
 
-From the dashboard, create an app and pick a starter: it opens a pull request with these files in
-your repository. Or, with the command line:
-
 ```sh
-rewindkey init --template vinext --dir my-app
+rewindkey init --dir my-app
+cd my-app
+npm install
+rewindkey deploy
 ```
 
-`__APP__` and `__PRODUCTION_BRANCH__` in the files are replaced with your app's name and your
-repository's default branch.
+The folder's name becomes the app's address, so choose one that nobody else has. The project's own
+[README](vinext/README.md) goes on from there. The documentation is at
+[rewindkey.com/docs](https://rewindkey.com/docs).
 
-## Changing a starter
+## Change a starter
 
-`starter.toml` holds the starter's `id` (its folder name), `version`, `title`, `summary`,
-`language` and `hash`. Every change to a starter's files raises its `version` and updates its
-`hash`.
+`rewindkey init` writes every file of the folder except `starter.toml`. It puts the app's name in
+place of `__APP__` and the production branch in place of `__PRODUCTION_BRANCH__`. These two may
+stand only in `rewindkey.toml`, `package.json`, `package-lock.json` and `README.md`.
 
-`hash` is the SHA-256, in lower-case hex, over every other file of the folder, in the byte order of
-their relative paths (always `/` separated). Each file contributes its path in UTF-8, a zero byte,
-the decimal length of its content, a zero byte and its content.
+After a change, raise `version` in `starter.toml` and write the new `hash`: the SHA-256, in
+lower-case hex, over all other files in the byte order of their paths. For each file it takes the
+path, a zero byte, the length of the content in decimal, a zero byte and the content.
 
-The two tokens may appear only in `rewindkey.toml`, `package.json`, `package-lock.json` and
-`README.md`. The vinext starter pins the published SDK. After changing a dependency, refresh the
-lock with `npm install --workspaces=false --package-lock-only` from the starter's folder. Keep
-local installs and build output out of the starter.
-
+After a change to the packages, run `npm install --package-lock-only` in the starter's folder.

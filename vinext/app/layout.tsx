@@ -1,19 +1,19 @@
+import { context } from "@rewindkey/sdk/page";
+import Link from "next/link";
 import type { ReactNode } from "react";
-import "./globals.css";
-import { SignOut } from "./SignOut";
+import { SignOut } from "./sign-in/SignOut";
+import "./style.css";
 
 export const metadata = { title: "Invoices" };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function Layout({ children }: { children: ReactNode }) {
+  const { me } = context();
   return (
     <html lang="en">
       <body>
         <header>
-          <div>
-            <a className="brand" href="/">Invoices</a>
-            <a href="/collections">Collections</a>
-            <SignOut />
-          </div>
+          <Link className="brand" href="/">Invoices</Link>
+          {me && <><Link href="/team">Team</Link><SignOut /></>}
         </header>
         <main>{children}</main>
       </body>
