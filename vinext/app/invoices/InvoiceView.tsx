@@ -34,7 +34,7 @@ export function InvoiceView({ id }: { id: Id<"invoices"> }) {
         <li><b>Total</b><b className="amount">{euro(cents)}</b></li>
       </ul>
 
-      <h2>Payments</h2>
+      {(owed > 0 || payments.length > 0) && <h2>Payments</h2>}
       {payments.length > 0 && (
         <ul className="card rows">
           {payments.map(({ id, cents, createdAt, receipt }) => (
